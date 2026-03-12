@@ -106,16 +106,28 @@ func (c *Checker) Check(host string) Result {
 		return Result{Host: host, CNAME: cname, Status: StatusOK}
 	}
 
-	res := Result{Host: host, CNAME: cname, Service: fp.Service}
+	// If the CNAME target no longer resolves, the backing resource is likely gone
+	// and there is no point fetching the body.
+	targetResolves := c.resolves(cname)
+	var body string
+	if targetResolves {
+		body = c.fetchBody(host)
+	}
+	return classify(host, cname, fp, matched, targetResolves, body)
+}
 
-	// If the CNAME target no longer resolves, the backing resource is likely gone.
-	if !c.resolves(cname) {
+// classify turns DNS/HTTP observations into a verdict. Pure: no I/O, so it is
+// unit-tested directly.
+func classify(host, cname string, fp fingerprints.Fingerprint, matched, targetResolves bool, body string) Result {
+	if !matched {
+		return Result{Host: host, CNAME: cname, Status: StatusOK}
+	}
+	res := Result{Host: host, CNAME: cname, Service: fp.Service}
+	if !targetResolves {
 		res.Status = StatusVulnerable
 		res.Detail = "points at " + fp.Service + " but the target no longer resolves"
 		return res
 	}
-
-	body := c.fetchBody(host)
 	switch {
 	case fp.BodyMatches(body) && fp.Vulnerable:
 		res.Status = StatusVulnerable

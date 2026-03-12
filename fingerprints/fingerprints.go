@@ -29,6 +29,11 @@ var All = []Fingerprint{
 	{"Readthedocs", []string{".readthedocs.io"}, "unknown to Read the Docs", true},
 	{"Cargo", []string{".cargocollective.com"}, "404 Not Found", true},
 	{"Webflow", []string{".proxy.webflow.com", ".website.webflow.com"}, "The page you are looking for doesn't exist or has been moved", true},
+	{"Help Scout", []string{".helpscoutdocs.com"}, "No settings were found for this company", true},
+	{"Unbounce", []string{".unbounce.com"}, "The requested URL was not found on this server", false},
+	{"Netlify", []string{".netlify.app", ".netlify.com"}, "Not found - Request ID", false},
+	{"AWS Elastic Beanstalk", []string{".elasticbeanstalk.com"}, "", true},
+	{"Azure", []string{".azurewebsites.net", ".cloudapp.net", ".trafficmanager.net"}, "", true},
 }
 
 // MatchCNAME returns the fingerprint whose CNAME suffix matches, if any.
