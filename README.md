@@ -6,7 +6,8 @@ Detect dangling DNS records vulnerable to subdomain takeover. Written in Go.
 
 - resolves the CNAME chain and matches known service fingerprints
 - confirms with an HTTP body fingerprint before flagging
-- built-in signatures for GitHub Pages, S3, Heroku, Shopify and more
+- built-in signatures for GitHub Pages, S3, Heroku, Shopify, Azure, Netlify and more
+- exits non-zero when any host looks claimable (CI-friendly)
 
 ## Build
 
@@ -25,6 +26,14 @@ cat hosts.txt | ./takeovercheck -only-vulnerable
 ## Requirements
 
 Go 1.21+.
+
+## Tests
+
+```
+go test ./...
+```
+
+CI runs `go vet`, `go build` and `go test` on every push and pull request.
 
 ## Scope / ethics
 
